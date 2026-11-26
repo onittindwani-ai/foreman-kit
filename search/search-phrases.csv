@@ -1,0 +1,61 @@
+id,phrase,what_it_finds,example_reply_topic
+SP-01,where is my order,Customers asking for the current location or status of a purchase.,order status and expected arrival
+SP-02,has my order shipped,Customers checking whether dispatch has happened yet.,dispatch status and tracking link
+SP-03,tracking number for my order,Requests for the carrier tracking code.,sending the tracking code
+SP-04,do you ship to,Buyers asking whether a country or region is covered.,list of shipping destinations
+SP-05,how much does shipping cost,Questions about delivery fees before buying.,shipping fee by location
+SP-06,change my delivery address,Requests to change where an order is sent.,address change before dispatch
+SP-07,order confirmation email,People who did not get or cannot find their confirmation.,resending confirmation details
+SP-08,package never arrived,Lost or undelivered parcels.,missing parcel next steps
+SP-09,delivery is late,Customers asking why a delivery is behind schedule.,delay explanation and timing
+SP-10,item arrived damaged,Breakage reports on delivery.,damaged item photos and replacement steps
+SP-11,can i return this,Questions about whether an item can be sent back.,whether the item qualifies for return
+SP-12,what is the return policy,Requests for the written return rules.,return window and conditions
+SP-13,how do i get a refund,Customers asking how their money comes back.,refund route and timing
+SP-14,refund has not arrived,Follow ups on refunds that are not yet visible.,refund status check
+SP-15,exchange for a different size,Requests to swap an item for another variant.,steps for an exchange
+SP-16,return label for my parcel,Requests for a prepaid return label.,return label instructions
+SP-17,send me a quote,Requests for a price for a specific job or order.,quote reply with scope
+SP-18,send me your price list,Requests for the full list of prices.,price list attachment reply
+SP-19,do you offer discounts,Questions about discount codes or trade rates.,current discount policy
+SP-20,minimum order quantity,Questions about the smallest order allowed.,minimum quantity answer
+SP-21,is this in stock,Availability checks for one product.,stock status reply
+SP-22,back in stock yet,Requests to be told when an item returns.,notice when it is back
+SP-23,can i book an appointment,Requests for a new time slot.,booking steps and options
+SP-24,do you have availability,Checks for open dates or times.,open slots and times
+SP-25,are you open on sunday,Questions about weekend or holiday opening days.,opening days answer
+SP-26,where is my invoice,Requests for an invoice that was not received.,sending invoice copy
+SP-27,invoice is overdue,Payment reminders and late invoice questions.,overdue invoice follow up
+SP-28,payment did not go through,Failed card or transfer reports.,payment retry steps
+SP-29,can i pay by bank transfer,Questions about accepted payment methods.,payment method options
+SP-30,send me a receipt,Requests for proof of payment.,resending the receipt
+SP-31,duplicate charge on card,Reports of a second charge for one order.,duplicate charge check
+SP-32,reset my password,Login recovery requests.,password reset steps
+SP-33,cannot log in,Account access problems.,steps to fix the login
+SP-34,cancel my subscription,Requests to stop a recurring plan.,steps to cancel the plan
+SP-35,update my contact details,"Requests to change the email, phone or name on file.",contact detail change
+SP-36,is it waterproof,Product feature questions.,water resistance facts
+SP-37,does it come in blue,Colour or variant availability questions.,available colour options
+SP-38,what is the warranty period,Questions about guarantee length.,warranty terms and length
+SP-39,installation instructions,Requests for set up or fitting guides.,instruction link or steps
+SP-40,what size should i order,Sizing advice before a purchase.,size guide answer
+SP-41,what are the dimensions,Requests for product measurements.,product measurements in cm
+SP-42,what is the weight,Shipping or specification weight questions.,weight in kilograms
+SP-43,this is not what i ordered,Wrong item complaints.,wrong item fix steps
+SP-44,i am not happy with,General dissatisfaction messages.,calm acknowledgement and next step
+SP-45,this is unacceptable,Strong complaints that a person should read first.,a person reads it first
+SP-46,still waiting for a reply,Customers chasing an earlier message.,apology and status
+SP-47,following up on my request,Follow ups on an open request.,status of the open request
+SP-48,just checking in on this,Light follow ups on a pending matter.,pending matter update
+SP-49,did you get my email,Customers unsure whether a message arrived.,confirming the message arrived
+SP-50,thank you for your help,Thank you notes after a finished job.,short thank you reply
+SP-51,thanks for the quick reply,Praise for fast answers.,warm closing reply
+SP-52,great service thank you,Positive feedback messages.,thank you and invitation to return
+SP-53,partnership proposal,Requests from other businesses to work together.,reply to a partnership idea
+SP-54,supplier price update,Price change notices from suppliers.,cost change acknowledgement
+SP-55,can you supply more of,Repeat stock requests from trade buyers.,supply quantity reply
+SP-56,supplier onboarding form,New supplier paperwork requests.,steps for supplier onboarding
+SP-57,cancel my booking,Requests to cancel a reserved time.,cancelling the reserved time
+SP-58,reschedule our appointment,Requests to move a confirmed time.,new time options
+SP-59,user manual download,Requests for a manual or guide file.,manual link or steps
+SP-60,where is your store,Questions about the location and visiting.,address and directions

@@ -1,0 +1,6 @@
+SAMPLE: synthetic data for a fictional bakery (Hollow Oak Bakery). The messages, replies, drafts and decisions are made up for this demo and are not real customer mail.
+Rows in sheet: 10
+Answered (yes or no): 10
+Would send as is: 8 of 10 answered
+Rule of thumb: 8 or more yes out of 10 (a starting rule written by the kit owner, not a proven number).
+Verdict: worth testing for paid use under the rule of thumb (not proven).

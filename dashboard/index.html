@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreman Kit: reply test</title>
+<!--
+Palette by colour theory (60/30/10):
+60 percent warm neutrals (cream and oat) for the base, 30 percent coffee browns for text and structure,
+10 percent one warm accent (terracotta) for the single action that matters. Glass cards use translucent
+warm fills, a soft blur and a hairline border. Text contrast is checked for WCAG AA on every surface.
+This file has no external scripts, fonts, images or network calls. It works offline.
+-->
+<style>
+:root{
+  --base:#F6F0E6;      /* 60%: cream base */
+  --oat:#EDE3D3;       /* 60%: oat, background gradient */
+  --sand:#DCCBB3;      /* 60%: sand, borders on light areas */
+  --coffee:#2E2118;    /* 30%: espresso, headings and key numbers */
+  --mocha:#5C4330;     /* 30%: body text on glass */
+  --latte:#7A5C44;     /* 30%: secondary text, still AA on cream */
+  --accent:#A4532D;    /* 10%: terracotta, the one warm accent */
+  --accent-ink:#FBF6EE;
+  --line:rgba(74,53,38,.14);
+  --glass:rgba(255,251,245,.56);
+  --shadow:0 18px 40px -22px rgba(46,33,24,.38);
+  --radius:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  color:var(--mocha);font:15px/1.5 var(--sans);
+  background:linear-gradient(160deg,var(--base) 0%,var(--oat) 58%,#E6D8C4 100%);
+  background-color:var(--base);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;position:relative;overflow-x:hidden;
+}
+body::before,body::after{
+  content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none;
+}
+body::before{width:46vw;height:46vw;left:-12vw;top:-14vw;background:#E9D9C0;animation:drift 26s ease-in-out infinite alternate}
+body::after{width:38vw;height:38vw;right:-10vw;bottom:-12vw;background:#D9C3A5;animation:drift 32s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(4vw,3vh)}}
+
+main{max-width:880px;margin:0 auto;padding:28px 16px 40px}
+header.top{max-width:880px;margin:0 auto;padding:28px 16px 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.mark{font:800 15px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--coffee)}
+.mark b{color:var(--accent)}
+.sub{font-size:14px;color:var(--latte)}
+
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  backdrop-filter:blur(16px) saturate(120%);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px 22px;position:relative;
+}
+.panel{margin-top:16px}
+.ttl{font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--latte);margin:0 0 12px}
+h1{font:400 30px/1.15 var(--serif);color:var(--coffee);margin:6px 0 8px}
+p{margin:0 0 10px}
+.lede{font-size:15px;max-width:60ch}
+
+.b{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:600 14px/1 var(--sans);color:var(--coffee);background:rgba(255,251,245,.75);
+  border:1px solid var(--line);border-radius:10px;padding:11px 16px;cursor:pointer;
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease);
+  box-shadow:0 2px 6px -3px rgba(46,33,24,.3);text-decoration:none;
+}
+.b:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(46,33,24,.45);background:#FFFBF5}
+.b:active:not(:disabled){transform:scale(.97)}
+.b:disabled{opacity:.5;cursor:not-allowed}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b.pri:hover:not(:disabled){background:#B0603A}
+.b.busy{pointer-events:none;color:var(--latte)}
+.b.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+.b.done::before{content:"\2713";font-weight:800;color:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.b:focus-visible,.pick:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+
+.pick{display:inline-flex}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+
+.status{font-size:13px;color:var(--latte);min-height:1.4em;margin-top:10px}
+.status.ok{color:var(--mocha)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.stat .lbl{display:block;font:700 10px/1 var(--mono);letter-spacing:.16em;color:var(--latte);margin-bottom:12px}
+.stat .num{display:block;font:400 46px/1 var(--serif);color:var(--coffee);font-variant-numeric:tabular-nums}
+.stat .num.hot{color:var(--accent)}
+.stat .of{display:block;font-size:13px;color:var(--latte);margin-top:8px}
+
+.verdict p#verdict{font:400 21px/1.35 var(--serif);color:var(--coffee);margin:0 0 10px}
+.verdict .rule{font-size:13px;color:var(--latte);margin:0}
+
+ol.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.rows li{
+  display:grid;grid-template-columns:70px 120px 70px minmax(0,1fr);gap:12px;align-items:center;
+  background:rgba(255,251,245,.5);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+ol.rows li:hover{transform:translateX(2px);box-shadow:0 8px 18px -14px rgba(46,33,24,.5)}
+.rid{font:700 12px var(--mono);color:var(--coffee)}
+.pill{justify-self:start;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--latte);background:transparent}
+.pill.yes{background:var(--coffee);color:var(--base);border-color:var(--coffee)}
+.pill.no{border-color:var(--accent);color:var(--accent)}
+.score{font:12px var(--mono);color:var(--latte)}
+.reason{font-size:14px;color:var(--mocha);overflow-wrap:anywhere}
+.empty{font-size:14px;color:var(--latte);padding:12px 4px}
+
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+footer{max-width:880px;margin:0 auto;padding:0 16px 32px;font-size:12px;color:var(--latte)}
+
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  ol.rows li{grid-template-columns:1fr;gap:4px}
+  .stat .num{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark">Foreman <b>Kit</b></div>
+  <div class="sub">Reply test. Runs in your browser. Nothing you load leaves this device.</div>
+</header>
+
+<main>
+  <section class="glass">
+    <div class="ttl">1 Load your sheet</div>
+    <h1>Would the AI draft be sent as it is?</h1>
+    <p class="lede">Choose your filled copy of test/reply-test-sheet.csv. To look around first, choose sample/sample-test-sheet.csv, which is fictional.</p>
+    <div class="row">
+      <label class="b pri pick" id="pick" for="file">
+        <input class="sr" type="file" id="file" accept=".csv,text/csv">
+        <span id="pickLabel">Choose CSV file</span>
+      </label>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">No sheet loaded yet.</div>
+  </section>
+
+  <section class="grid" aria-label="Scores">
+    <div class="glass stat">
+      <span class="lbl">WOULD SEND AS IS</span>
+      <b class="num" id="yesNum">0</b>
+      <span class="of" id="yesOf">of 0 answered</span>
+    </div>
+    <div class="glass stat">
+      <span class="lbl">ANSWERED</span>
+      <b class="num" id="ansNum">0</b>
+      <span class="of" id="rowsOf">0 rows in sheet</span>
+    </div>
+    <div class="glass stat">
+      <span class="lbl">RULE OF THUMB</span>
+      <b class="num">8 of 10</b>
+      <span class="of">a starting rule, not a proven number</span>
+    </div>
+  </section>
+
+  <section class="glass panel verdict" aria-labelledby="vh">
+    <div class="ttl" id="vh">2 Verdict</div>
+    <p id="verdict">Load a sheet to see the verdict.</p>
+    <p class="rule" id="rule">Rule of thumb: 8 or more yes out of 10 (a starting rule written by the kit owner, not a proven number).</p>
+  </section>
+
+  <section class="glass panel" aria-labelledby="rh">
+    <div class="ttl" id="rh">3 Rows</div>
+    <ol class="rows" id="rows"><li class="empty">Rows appear here after you load a sheet.</li></ol>
+  </section>
+
+  <section class="glass panel" aria-labelledby="eh">
+    <div class="ttl" id="eh">4 Export</div>
+    <p>Save a plain text summary. It has the same lines the scorer prints, so you can keep it with your notes.</p>
+    <div class="row">
+      <button class="b" id="exportBtn" type="button" disabled>Save summary (.txt)</button>
+      <span class="status" id="exportMsg" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<footer>Foreman Kit dashboard. Works offline. The 8 out of 10 line is a rule of thumb, not proven. An AI can be wrong. You decide, and you press send.</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var RULE = 'Rule of thumb: 8 or more yes out of 10 (a starting rule written by the kit owner, not a proven number).';
+  var VERDICT_GOOD = 'Verdict: worth testing for paid use under the rule of thumb (not proven).';
+  var VERDICT_KEEP = 'Verdict: keep the draft rules and test again in two weeks.';
+  var VERDICT_OPEN = 'Verdict: not decided yet, answer all 10 rows with yes or no first.';
+  var SLOTS = 10;
+  var THRESHOLD = 8;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var current = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function parseCsv(text) {
+    var rows = [];
+    var row = [];
+    var cell = '';
+    var inQuotes = false;
+    var i = 0;
+    while (i < text.length) {
+      var c = text.charAt(i);
+      if (inQuotes) {
+        if (c === '"') {
+          if (text.charAt(i + 1) === '"') { cell += '"'; i += 2; continue; }
+          inQuotes = false; i += 1; continue;
+        }
+        cell += c; i += 1; continue;
+      }
+      if (c === '"') { inQuotes = true; i += 1; continue; }
+      if (c === ',') { row.push(cell); cell = ''; i += 1; continue; }
+      if (c === '\r') { i += 1; continue; }
+      if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i += 1; continue; }
+      cell += c; i += 1;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  function readSheet(text) {
+    var clean = text.replace(/^﻿/, '');
+    var lines = clean.split(/\r?\n/);
+    var comments = [];
+    var start = 0;
+    while (start < lines.length && lines[start].charAt(0) === '#') {
+      comments.push(lines[start].slice(1).trim());
+      start += 1;
+    }
+    var table = parseCsv(lines.slice(start).join('\n'));
+    if (!table.length) { return { comments: comments, fields: [], rows: [] }; }
+    var fields = table[0].map(function (f) { return f.trim(); });
+    var rows = table.slice(1).filter(function (r) {
+      return r.some(function (v) { return v.trim() !== ''; });
+    }).map(function (r) {
+      var o = {};
+      fields.forEach(function (f, idx) { o[f] = (r[idx] || '').trim(); });
+      return o;
+    });
+    return { comments: comments, fields: fields, rows: rows };
+  }
+
+  function score(rows) {
+    var yes = 0;
+    var no = 0;
+    var states = rows.map(function (r) {
+      var v = (r.would_send_as_is || '').trim().toLowerCase();
+      if (v === 'yes') { yes += 1; return 'yes'; }
+      if (v === 'no') { no += 1; return 'no'; }
+      return 'open';
+    });
+    return { yes: yes, no: no, answered: yes + no, states: states };
+  }
+
+  function verdictFor(yes, answered) {
+    if (answered < SLOTS) { return VERDICT_OPEN; }
+    return yes >= THRESHOLD ? VERDICT_GOOD : VERDICT_KEEP;
+  }
+
+  function summaryLines(data, s) {
+    return data.comments.concat([
+      'Rows in sheet: ' + data.rows.length,
+      'Answered (yes or no): ' + s.answered,
+      'Would send as is: ' + s.yes + ' of ' + s.answered + ' answered',
+      RULE,
+      verdictFor(s.yes, s.answered)
+    ]);
+  }
+
+  function countTo(node, to) {
+    if (reduceMotion) { node.textContent = String(to); return; }
+    var start = null;
+    var duration = 380;
+    function step(ts) {
+      if (start === null) { start = ts; }
+      var k = Math.min(1, (ts - start) / duration);
+      node.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) { window.requestAnimationFrame(step); }
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function flash(btn, working, finished, restore, after) {
+    btn.classList.add('busy');
+    btn.classList.remove('done');
+    btn.textContent = working;
+    window.setTimeout(function () {
+      btn.classList.remove('busy');
+      btn.classList.add('done');
+      btn.textContent = finished;
+      if (after) { after(); }
+      window.setTimeout(function () {
+        btn.classList.remove('done');
+        btn.textContent = restore;
+      }, 1600);
+    }, reduceMotion ? 0 : 450);
+  }
+
+  function render(data) {
+    var s = score(data.rows);
+    current = { data: data, s: s };
+
+    countTo($('yesNum'), s.yes);
+    countTo($('ansNum'), s.answered);
+    $('yesNum').classList.toggle('hot', s.answered === SLOTS && s.yes >= THRESHOLD);
+    $('yesOf').textContent = 'of ' + s.answered + ' answered';
+    $('rowsOf').textContent = data.rows.length + ' rows in sheet';
+    $('verdict').textContent = verdictFor(s.yes, s.answered);
+    $('rule').textContent = RULE;
+
+    var list = $('rows');
+    while (list.firstChild) { list.removeChild(list.firstChild); }
+    if (!data.rows.length) {
+      var none = document.createElement('li');
+      none.className = 'empty';
+      none.textContent = 'This sheet has no rows.';
+      list.appendChild(none);
+    }
+    data.rows.forEach(function (r, idx) {
+      var state = s.states[idx];
+      var li = document.createElement('li');
+
+      var id = document.createElement('span');
+      id.className = 'rid';
+      id.textContent = r.id || ('Row ' + (idx + 1));
+
+      var pill = document.createElement('span');
+      pill.className = 'pill ' + (state === 'open' ? '' : state);
+      pill.textContent = state === 'open' ? 'not answered' : state;
+
+      var sc = document.createElement('span');
+      sc.className = 'score';
+      sc.textContent = r.score ? 'score ' + r.score : 'no score';
+
+      var reason = document.createElement('span');
+      reason.className = 'reason';
+      reason.textContent = r.reason || 'No reason written yet.';
+
+      li.appendChild(id);
+      li.appendChild(pill);
+      li.appendChild(sc);
+      li.appendChild(reason);
+      list.appendChild(li);
+    });
+
+    $('exportBtn').disabled = false;
+  }
+
+  function setStatus(text, ok) {
+    var node = $('status');
+    node.textContent = text;
+    node.className = 'status' + (ok ? ' ok' : '');
+  }
+
+  function onFile(event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file) { return; }
+    var label = $('pickLabel');
+    var pick = $('pick');
+    pick.classList.add('busy');
+    label.textContent = 'Reading ' + file.name;
+    setStatus('Reading the sheet on this device.', false);
+
+    var reader = new FileReader();
+    reader.onerror = function () {
+      pick.classList.remove('busy');
+      label.textContent = 'Choose CSV file';
+      setStatus('The file could not be read. Choose the CSV again.', false);
+    };
+    reader.onload = function () {
+      var data = readSheet(String(reader.result || ''));
+      window.setTimeout(function () {
+        pick.classList.remove('busy');
+        if (!data.fields.length || data.fields.indexOf('would_send_as_is') === -1) {
+          label.textContent = 'Choose another CSV file';
+          setStatus('This file has no would_send_as_is column. Use the reply test sheet.', false);
+          return;
+        }
+        render(data);
+        label.textContent = 'Choose another CSV file';
+        setStatus('Loaded ' + data.rows.length + ' rows from ' + file.name + '.', true);
+      }, reduceMotion ? 0 : 350);
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function onExport(event) {
+    var btn = event.currentTarget;
+    if (!current) { return; }
+    var text = summaryLines(current.data, current.s).join('\n') + '\n';
+    var msg = $('exportMsg');
+    flash(btn, 'Preparing', 'Saved', 'Save summary (.txt)', function () {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'foreman-reply-summary.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      msg.textContent = 'Summary saved to your downloads.';
+    });
+  }
+
+  $('file').addEventListener('change', onFile);
+  $('exportBtn').addEventListener('click', onExport);
+})();
+</script>
+</body>
+</html>
